@@ -19,15 +19,15 @@ You must set a settings.xml for Maven where the repo:
 
 First, the dependency must be downloaded :
 
-- <code>mvn dependency:get -Dartifact=com.obdx.oas-generator-archetype:oas-generator-archetype:$OBDX_OAS_GENERATOR_ARCHETYPE_PROJECT_VERSION -DremoteRepositories=github::::https://maven.pkg.github.com/txomin55/k9x-oas-generator-archetype -s ci_settings.xml</code>
+- <code>mvn dependency:get -Dartifact=com.k9x:oas-generator-archetype:$K9X_OAS_GENERATOR_ARCHETYPE_PROJECT_VERSION -DremoteRepositories=github::::https://maven.pkg.github.com/txomin55/k9x-oas-generator-archetype -s ci_settings.xml</code>
 
 Then, the archetype catalogue must be updated:
 
-- <code>mvn -f .m2/repository/com/obdx/oas-generator-archetype/oas-generator-archetype/$OBDX_OAS_GENERATOR_ARCHETYPE_PROJECT_VERSION/oas-generator-archetype-$OBDX_OAS_GENERATOR_ARCHETYPE_PROJECT_VERSION.pom archetype:update-local-catalog -s ci_settings.xml</code>
+- <code>mvn -f .m2/repository/com/k9x/oas-generator-archetype/$K9X_OAS_GENERATOR_ARCHETYPE_PROJECT_VERSION/oas-generator-archetype-$K9X_OAS_GENERATOR_ARCHETYPE_PROJECT_VERSION.pom archetype:update-local-catalog -s ci_settings.xml</code>
 
 Then, we can generate the project:
 
-- <code>mvn archetype:generate -B -DarchetypeGroupId=com.obdx.oas-generator-archetype -DarchetypeArtifactId=oas-generator-archetype -DarchetypeVersion=$OBDX_OAS_GENERATOR_ARCHETYPE_PROJECT_VERSION -DgroupId=com.tmanager.generated-folder -DartifactId=generated-folder -Dname=generated-folder -DgithubRepo=txomin55/obdx-oas-generator-archetype -Dversion=0.0.1-SNAPSHOT -DinteractiveMode=false -s ci_settings.xml</code>
+- <code>mvn archetype:generate -B -DarchetypeGroupId=com.k9x -DarchetypeArtifactId=oas-generator-archetype -DarchetypeVersion=$K9X_OAS_GENERATOR_ARCHETYPE_PROJECT_VERSION -DgroupId=com.tmanager.generated-folder -DartifactId=generated-folder -Dname=generated-folder -DgithubRepo=txomin55/k9x-oas-definition -Dversion=0.0.1-SNAPSHOT -DinteractiveMode=false -s ci_settings.xml</code>
 
 You must add an "openapi.yaml" file to the generated-folder and then finally run:
 
@@ -43,7 +43,7 @@ To test the archetype locally (without GitHub registry), use:
 
 Notes:
 * If <code>archetype_version</code> is omitted, the script uses the version from this project's <code>pom.xml</code>.
-* The generated project is created under a temporary folder inside this repo (e.g. <code>.archetype-test-XXXXXX/obdx-oas-definition</code>).
+* The generated project is created in <code>generated-oas-definition/oas-definition</code>, inside this repo.
 * The generated project targets Java 25. Ensure you run with a JDK 25 (e.g. set <code>JAVA_HOME</code> before running the script).
 
 ### Parameters
@@ -76,6 +76,6 @@ This will generate all needed files under /target folder.
 
 In case you want to deploy your maven project as a dependency (in this case to GitHub Packages), you must run:
 
-- <code>mvn clean build</code>
+- <code>mvn clean deploy</code>
 
 This will generate and upload the result to the defined registry inside the pom.xml under the <code>distributionManagement</code> option.
